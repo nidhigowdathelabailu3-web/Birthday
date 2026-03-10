@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, My Love 🌹</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose: #c9697a;
+      --blush: #f2c4ce;
+      --dusty: #e8a0b0;
+      --cream: #fdf6f0;
+      --wine: #7a2d3e;
+      --gold: #c9a84c;
+      --mist: rgba(255,255,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #0d0508;
+      font-family: 'Raleway', sans-serif;
+      color: var(--cream);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 18px; height: 18px;
+      background: var(--rose);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, background 0.3s;
+      mix-blend-mode: screen;
+    }
+    .cursor-trail {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1px solid var(--blush);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left 0.12s ease, top 0.12s ease;
+      opacity: 0.5;
+    }
+
+    /* Stars */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Petals */
+    .petal {
+      position: fixed;
+      top: -40px;
+      font-size: 1.4rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 50% 60%, #3a0d1e 0%, #0d0508 70%);
+    }
+
+    .hero-pre {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      font-size: clamp(0.6rem, 2vw, 0.85rem);
+      color: var(--dusty);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(3.5rem, 14vw, 9rem);
+      color: var(--cream);
+      line-height: 1;
+      margin: 0.2em 0;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.8s forwards;
+      text-shadow: 0 0 60px rgba(201,105,122,0.4), 0 0 120px rgba(201,105,122,0.15);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--blush);
+      letter-spacing: 0.12em;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.4s forwards;
+    }
+
+    .hero-divider {
+      width: 120px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.8s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 2.5s forwards;
+      color: var(--dusty);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .scroll-hint span {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--rose), transparent);
+      animation: scrollLine 2s ease infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(0); transform-origin: top; }
+      50%       { transform: scaleY(1); transform-origin: top; }
+    }
+
+    /* ── LETTER ── */
+    #letter {
+      padding: 4rem 2rem;
+      background: linear-gradient(180deg, #0d0508 0%, #1a0610 50%, #0d0508 100%);
+    }
+    .letter-wrap {
+      max-width: 680px;
+      text-align: center;
+    }
+    .letter-label {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      font-size: 0.7rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 300;
+      line-height: 1.9;
+      color: #f0dde4;
+    }
+    .letter-body em {
+      font-style: italic;
+      color: var(--blush);
+    }
+    .letter-sig {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 2.8rem;
+      color: var(--rose);
+      margin-top: 2.5rem;
+    }
+    .ornament {
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.5rem;
+      display: block;
+      margin: 1.5rem 0;
+    }
+
+    /* ── MEMORIES ── */
+    #memories {
+      flex-direction: column;
+      padding: 4rem 2rem;
+      background: radial-gradient(ellipse at 50% 50%, #220b14 0%, #0d0508 80%);
+    }
+    .mem-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+    }
+    .mem-card {
+      background: linear-gradient(135deg, rgba(201,105,122,0.12), rgba(122,45,62,0.06));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .mem-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.55);
+    }
+    .mem-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(201,105,122,0.15), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .mem-card:hover::before { opacity: 1; }
+    .mem-icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+    .mem-moment {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--blush);
+      line-height: 1.6;
+    }
+    .mem-date {
+      margin-top: 0.8rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── COUNTDOWN ── */
+    #countdown-section {
+      flex-direction: column;
+      padding: 4rem 2rem;
+      text-align: center;
+      background: linear-gradient(180deg, #0d0508, #150409 50%, #0d0508);
+    }
+    .count-label {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 200;
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--dusty);
+      margin-bottom: 0.8rem;
+    }
+    .count-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--cream);
+      margin-bottom: 3rem;
+    }
+    .clock {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .clock-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .clock-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 10vw, 6rem);
+      color: var(--cream);
+      line-height: 1;
+      min-width: 2ch;
+      text-align: center;
+      text-shadow: 0 0 30px rgba(201,105,122,0.5);
+    }
+    .clock-sep {
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: var(--rose);
+      align-self: flex-start;
+      padding-top: 0.15em;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .clock-lbl {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .special-day-msg {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(2rem, 7vw, 4rem);
+      color: var(--rose);
+      text-shadow: 0 0 40px rgba(201,105,122,0.6);
+    }
+
+    /* ── FINAL ── */
+    #finale {
+      flex-direction: column;
+      text-align: center;
+      padding: 4rem 2rem;
+      background: radial-gradient(ellipse at 50% 80%, #3a0d1e 0%, #0d0508 70%);
+    }
+    .finale-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(4rem, 14vw, 10rem);
+      color: var(--cream);
+      text-shadow: 0 0 80px rgba(201,105,122,0.5);
+      animation: pulse 3s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { text-shadow: 0 0 40px rgba(201,105,122,0.4); }
+      50%       { text-shadow: 0 0 90px rgba(201,105,122,0.8), 0 0 160px rgba(201,105,122,0.3); }
+    }
+    .hearts-row {
+      font-size: 2rem;
+      letter-spacing: 0.6rem;
+      margin: 1rem 0;
+      animation: heartbeat 1.6s ease infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Utility */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fireworks canvas */
+    #fw-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+<canvas id="stars-canvas"></canvas>
+<canvas id="fw-canvas"></canvas>
+
+<!-- Petals -->
+<script>
+  const petalEmojis = ['🌸','🌺','🌹','✿','❀'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    document.body.appendChild(p);
+  }
+</script>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-pre">Today the universe celebrates</p>
+  <h1 class="hero-title">Happy Birthday Varsha</h1>
+  <p class="hero-sub">To the one who makes every day feel like a dream</p>
+  <div class="hero-divider"></div>
+  <div class="scroll-hint">
+    <p>scroll</p>
+    <span></span>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="letter-wrap reveal">
+    <p class="letter-label">A letter from the heart</p>
+    <p class="letter-body">
+      My love,<br><br>
+      On this <em>beautiful day</em>, I want you to know that every single morning I wake up grateful — grateful that somehow, in this vast and chaotic world, <em>our paths found each other.</em>
+      <span class="ornament">✦ ✦ ✦</span>
+      You are not just someone I love. You are <em>the reason my world has color</em>, the warmth in every quiet moment, the laughter tucked inside every ordinary day.
+      <span class="ornament">✦ ✦ ✦</span>
+      From the moment you handed me that rose at ChinLung on Valentine's Day, I knew — <em>you were something extraordinary.</em> And every day since, from the temple walks to our late night calls, you have only proven me more and more right.
+      <span class="ornament">✦ ✦ ✦</span>
+      Today is <em>your day, Varsha</em> — a day as radiant, as rare, and as breathtaking as you are. I hope it feels like everything you deserve: <em>endless, golden, and full of magic.</em>
+      <br><br>
+      Forever yours,
+    </p>
+    <div class="letter-sig">with all my love, Nidhi 🌹</div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <h2 class="mem-title reveal">Our Favourite Moments</h2>
+  <div class="mem-grid">
+    <div class="mem-card reveal">
+      <span class="mem-icon">🌹</span>
+      <p class="mem-moment">"The moment you walked into ChinLung Resto Bar on Valentine's Day and handed me a rose — that was the moment everything changed."</p>
+      <p class="mem-date">Valentine's Day · Where it all began</p>
+    </div>
+    <div class="mem-card reveal">
+      <span class="mem-icon">💍</span>
+      <p class="mem-moment">"February 8th — the day I gathered every bit of courage I had and asked you to be mine. And you said yes."</p>
+      <p class="mem-date">8th February · The day I proposed</p>
+    </div>
+    <div class="mem-card reveal">
+      <span class="mem-icon">🛕</span>
+      <p class="mem-moment">"Walking beside you to the temple, in peaceful silence — feeling like the universe quietly blessed us together."</p>
+      <p class="mem-date">Our sacred little outing</p>
+    </div>
+    <div class="mem-card reveal">
+      <span class="mem-icon">🌙</span>
+      <p class="mem-moment">"Those late nights — video calls, whispered words, soft laughs — where time disappeared and only you and I existed."</p>
+      <p class="mem-date">Every late night · Forever my favourite</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown-section">
+  <div class="reveal">
+    <p class="count-label">Time spent loving you</p>
+    <p class="count-title">Since the moment I said <em>"Will you be mine?"</em> — 8th February, 7:47 PM</p>
+    <div class="clock" id="clock">
+      <div class="clock-unit"><span class="clock-num" id="cd-days">000</span><span class="clock-lbl">days</span></div>
+      <div class="clock-sep">·</div>
+      <div class="clock-unit"><span class="clock-num" id="cd-hrs">00</span><span class="clock-lbl">hours</span></div>
+      <div class="clock-sep">·</div>
+      <div class="clock-unit"><span class="clock-num" id="cd-min">00</span><span class="clock-lbl">minutes</span></div>
+      <div class="clock-sep">·</div>
+      <div class="clock-unit"><span class="clock-num" id="cd-sec">00</span><span class="clock-lbl">seconds</span></div>
+    </div>
+    <p style="margin-top:2rem; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--dusty); font-size:1rem;">
+      ...every second of it has been a beautiful gift, <em>Varsha</em> 💕
+    </p>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section id="finale">
+  <div class="reveal">
+    <div class="hearts-row">💕 🌹 💕</div>
+    <h2 class="finale-title">You are loved</h2>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,2.5vw,1.4rem); color:var(--blush); margin-top:1rem; font-style:italic; letter-spacing:0.05em;">
+      more than words could ever say · on your birthday and every day after
+    </p>
+    <div class="hearts-row" style="margin-top:2rem;">🌸 💖 🌸</div>
+  </div>
+</section>
+
+<script>
+// ── Cursor ──
+const cursor = document.getElementById('cursor');
+const trail  = document.getElementById('cursorTrail');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+setInterval(() => {
+  trail.style.left = mx + 'px';
+  trail.style.top  = my + 'px';
+}, 80);
+
+// ── Stars ──
+(function(){
+  const c = document.getElementById('stars-canvas');
+  const ctx = c.getContext('2d');
+  function resize(){ c.width = innerWidth; c.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const stars = Array.from({length:180}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.5 + 0.2,
+    a: Math.random(), da: (Math.random() - 0.5) * 0.008
+  }));
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s => {
+      s.a = Math.max(0.05, Math.min(1, s.a + s.da));
+      if(s.a <= 0.05 || s.a >= 1) s.da *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x * c.width, s.y * c.height, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,230,240,${s.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── Countdown — time since start of today ──
+function updateClock(){
+  const start = new Date(new Date().getFullYear(), 1, 8, 19, 47, 0); // Feb 8, 7:47 PM current year
+  // If this year's Feb 8 is in the future (shouldn't be for 2025/2026), use previous year
+  const now = new Date();
+  if(start > now) start.setFullYear(start.getFullYear() - 1);
+  let diff = Math.floor((now - start) / 1000);
+  const days = Math.floor(diff / 86400); diff %= 86400;
+  const hrs  = Math.floor(diff / 3600);  diff %= 3600;
+  const min  = Math.floor(diff / 60);
+  const sec  = diff % 60;
+  document.getElementById('cd-days').textContent = String(days).padStart(3,'0');
+  document.getElementById('cd-hrs').textContent  = String(hrs).padStart(2,'0');
+  document.getElementById('cd-min').textContent  = String(min).padStart(2,'0');
+  document.getElementById('cd-sec').textContent  = String(sec).padStart(2,'0');
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// ── Scroll reveal ──
+const revEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+revEls.forEach(el => obs.observe(el));
+
+// ── Fireworks on finale ──
+(function(){
+  const c   = document.getElementById('fw-canvas');
+  const ctx = c.getContext('2d');
+  function resize(){ c.width = innerWidth; c.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  let particles = [];
+  function burst(x, y){
+    const colors = ['#c9697a','#f2c4ce','#c9a84c','#ffffff','#e8a0b0'];
+    for(let i=0;i<60;i++){
+      const angle = (Math.PI*2/60)*i;
+      const speed = 2 + Math.random()*4;
+      particles.push({
+        x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed,
+        alpha: 1, color: colors[Math.floor(Math.random()*colors.length)],
+        r: 2 + Math.random()*2
+      });
+    }
+  }
+
+  let fwActive = false;
+  const finaleSection = document.getElementById('finale');
+  const fwObs = new IntersectionObserver(entries => {
+    if(entries[0].isIntersecting && !fwActive){ fwActive = true; launchFireworks(); }
+  }, { threshold: 0.4 });
+  fwObs.observe(finaleSection);
+
+  function launchFireworks(){
+    let count = 0;
+    const iv = setInterval(() => {
+      burst(Math.random() * innerWidth, Math.random() * innerHeight * 0.7);
+      if(++count >= 8) clearInterval(iv);
+    }, 400);
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    particles = particles.filter(p => p.alpha > 0.02);
+    particles.forEach(p => {
+      p.x  += p.vx; p.y += p.vy + 0.06;
+      p.vx *= 0.97; p.vy *= 0.97;
+      p.alpha -= 0.018;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>
